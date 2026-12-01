@@ -21,10 +21,9 @@ class AuthController extends Controller
 
         $login = $request->input('login');
 
-        // Check if user exists by email, username prefix, or member_no
+        // Check if user exists by exact email, username prefix (@rojabiyyah.id), or member_no
         $user = User::where('email', $login)
             ->orWhere('email', $login . '@rojabiyyah.id')
-            ->orWhere('name', 'like', $login . '%')
             ->orWhere('member_no', strtoupper($login))
             ->orWhere('member_no', $login)
             ->first();

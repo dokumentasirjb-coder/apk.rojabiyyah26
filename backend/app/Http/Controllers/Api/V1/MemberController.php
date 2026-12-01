@@ -150,10 +150,63 @@ class MemberController extends Controller
         });
     }
 
-    public function show($id)
+    public function show(Request $request, $id)
     {
+        $currentUser = $request->user();
         $user = User::with('member.division')->findOrFail($id);
+
+        if (!$currentUser || ($currentUser->role !== 'super_admin' && (int)$currentUser->id !== (int)$user->id)) {
+            $user->makeHidden(['email', 'email_verified_at', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes', 'registration_source']);
+            $user->role = 'anggota';
+        }
+
         return response()->json($user);
+    }
+
+    public function updateProfile(Request $request)
+    {
+        $user = $request->user();
+
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'phone_wa' => 'nullable|string|max:30',
+            'division_id' => 'nullable|exists:divisions,id',
+            'domicile' => 'nullable|string|max:255',
+            'education' => 'nullable|string|max:100',
+            'class' => 'nullable|string|max:100',
+            'uniform_size' => 'nullable|string|max:10',
+            'photo_path' => 'nullable|string',
+            'address' => 'nullable|string',
+        ]);
+
+        $user->update([
+            'name' => $request->name,
+            'phone_wa' => $request->phone_wa,
+        ]);
+
+        $memberData = [
+            'division_id' => $request->division_id,
+            'education' => $request->education,
+            'class' => $request->class,
+            'domicile' => $request->domicile,
+            'uniform_size' => $request->uniform_size,
+            'address' => $request->address,
+        ];
+        if ($request->has('photo_path')) {
+            $memberData['photo_path'] = $request->photo_path;
+        }
+
+        $user->member()->updateOrCreate(
+            ['user_id' => $user->id],
+            $memberData
+        );
+
+        AuditLog::log('update_profile', 'User', $user->id);
+
+        return response()->json([
+            'message' => 'Profil Anda berhasil diperbarui.',
+            'user' => $user->fresh('member.division'),
+        ]);
     }
 
     public function update(Request $request, $id)

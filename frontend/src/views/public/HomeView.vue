@@ -1481,64 +1481,6 @@ const compressImage = (file, maxWidth = 1600, quality = 0.85) => {
   });
 };
 
-const handleUploadDenah = async (e) => {
-  const files = Array.from(e.target.files);
-  if (!files.length) return;
-  uploadingDenah.value = true;
-  try {
-    const promises = files.map((file) => compressImage(file, 1600, 0.85));
-    const base64List = await Promise.all(promises);
-    const res = await api.post('/public/upload-denah', { photos: base64List });
-    publicData.value.denah_photos = res.data.denah_photos;
-    alert('Foto denah proyektor berhasil diunggah!');
-  } catch (err) {
-    alert(err.response?.data?.message || 'Gagal mengunggah foto denah.');
-  } finally {
-    uploadingDenah.value = false;
-    if (denahFileInputRef.value) denahFileInputRef.value.value = '';
-  }
-};
-
-const deleteDenah = async (index) => {
-  if (confirm('Yakin ingin menghapus foto denah ini?')) {
-    try {
-      const res = await api.post('/public/delete-denah', { index });
-      publicData.value.denah_photos = res.data.denah_photos;
-    } catch (err) {
-      alert('Gagal menghapus foto denah.');
-    }
-  }
-};
-
-const handleUploadJadwal = async (e) => {
-  const files = Array.from(e.target.files);
-  if (!files.length) return;
-  uploadingJadwal.value = true;
-  try {
-    const promises = files.map((file) => compressImage(file, 1600, 0.85));
-    const base64List = await Promise.all(promises);
-    const res = await api.post('/public/upload-jadwal', { photos: base64List });
-    publicData.value.jadwal_photos = res.data.jadwal_photos;
-    alert('Foto jadwal kerja berhasil diunggah!');
-  } catch (err) {
-    alert(err.response?.data?.message || 'Gagal mengunggah foto jadwal.');
-  } finally {
-    uploadingJadwal.value = false;
-    if (jadwalFileInputRef.value) jadwalFileInputRef.value.value = '';
-  }
-};
-
-const deleteJadwal = async (index) => {
-  if (confirm('Yakin ingin menghapus foto jadwal ini?')) {
-    try {
-      const res = await api.post('/public/delete-jadwal', { index });
-      publicData.value.jadwal_photos = res.data.jadwal_photos;
-    } catch (err) {
-      alert('Gagal menghapus foto jadwal.');
-    }
-  }
-};
-
 const fetchPublicOverview = async () => {
   try {
     const res = await api.get('/public/overview');

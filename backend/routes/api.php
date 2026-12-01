@@ -41,6 +41,7 @@ Route::prefix('v1')->group(function () {
             // Auth & Profile (All authenticated users)
             Route::post('/logout', [AuthController::class, 'logout']);
             Route::get('/me', [AuthController::class, 'me']);
+            Route::put('/profile', [MemberController::class, 'updateProfile']);
             Route::post('/password/change', [AuthController::class, 'changePassword']);
 
             // Dashboard Stats
@@ -120,78 +121,36 @@ Route::prefix('v1')->group(function () {
             });
 
             // Cash Management (Khusus Super Admin & Bendahara)
-            Route::post('/cash/verify-password', function (\Illuminate\Http\Request $request) {
-                if (!in_array($request->user()->role, ['super_admin', 'bendahara'])) {
-                    return response()->json(['message' => 'Akses ditolak.'], 403);
-                }
-                $request->validate(['password' => 'required|string']);
-                $correct = \App\Models\Setting::get('cash_password', env('CASH_DEFAULT_PIN', 'kas2026'));
-                if ($request->password === $correct) {
-                    return response()->json(['valid' => true, 'message' => 'Akses kas berhasil diverifikasi.']);
-                }
-                return response()->json(['valid' => false, 'message' => 'Kata sandi salah. Silakan coba lagi.'], 401);
-            });
-            Route::post('/cash/change-password', function (\Illuminate\Http\Request $request) {
-                if (!in_array($request->user()->role, ['super_admin', 'bendahara'])) {
-                    return response()->json(['message' => 'Akses ditolak.'], 403);
-                }
-                $request->validate(['new_password' => 'required|string|min:4']);
-                \App\Models\Setting::set('cash_password', $request->new_password);
-                return response()->json(['message' => 'Kata sandi akses kas berhasil diperbarui.']);
-            });
-            Route::get('/cash/transactions', function (\Illuminate\Http\Request $request) {
-                if (!in_array($request->user()->role, ['super_admin', 'bendahara'])) {
-                    return response()->json(['message' => 'Akses ditolak.'], 403);
-                }
-                return app(\App\Http\Controllers\Api\V1\CashController::class)->index($request);
-            });
-            Route::post('/cash/transactions', function (\Illuminate\Http\Request $request) {
-                if (!in_array($request->user()->role, ['super_admin', 'bendahara'])) {
-                    return response()->json(['message' => 'Akses ditolak.'], 403);
-                }
-                return app(\App\Http\Controllers\Api\V1\CashController::class)->store($request);
-            });
-            Route::put('/cash/transactions/{id}', function (\Illuminate\Http\Request $request, $id) {
-                if (!in_array($request->user()->role, ['super_admin', 'bendahara'])) {
-                    return response()->json(['message' => 'Akses ditolak.'], 403);
-                }
-                return app(\App\Http\Controllers\Api\V1\CashController::class)->update($request, $id);
-            });
-            Route::delete('/cash/transactions/{id}', function (\Illuminate\Http\Request $request, $id) {
-                if (!in_array($request->user()->role, ['super_admin', 'bendahara'])) {
-                    return response()->json(['message' => 'Akses ditolak.'], 403);
-                }
-                return app(\App\Http\Controllers\Api\V1\CashController::class)->destroy($request, $id);
-            });
-            Route::get('/cash/summary', function (\Illuminate\Http\Request $request) {
-                if (!in_array($request->user()->role, ['super_admin', 'bendahara'])) {
-                    return response()->json(['message' => 'Akses ditolak.'], 403);
-                }
-                return app(\App\Http\Controllers\Api\V1\CashController::class)->summary($request);
-            });
-            Route::get('/cash/export', function (\Illuminate\Http\Request $request) {
-                if (!in_array($request->user()->role, ['super_admin', 'bendahara'])) {
-                    return response()->json(['message' => 'Akses ditolak.'], 403);
-                }
-                return app(\App\Http\Controllers\Api\V1\CashController::class)->export($request);
-            });
-            Route::get('/cash/template', function (\Illuminate\Http\Request $request) {
-                if (!in_array($request->user()->role, ['super_admin', 'bendahara'])) {
-                    return response()->json(['message' => 'Akses ditolak.'], 403);
-                }
-                return app(\App\Http\Controllers\Api\V1\CashController::class)->template($request);
-            });
-            Route::post('/cash/import/preview', function (\Illuminate\Http\Request $request) {
-                if (!in_array($request->user()->role, ['super_admin', 'bendahara'])) {
-                    return response()->json(['message' => 'Akses ditolak.'], 403);
-                }
-                return app(\App\Http\Controllers\Api\V1\CashController::class)->importPreview($request);
-            });
-            Route::post('/cash/import', function (\Illuminate\Http\Request $request) {
-                if (!in_array($request->user()->role, ['super_admin', 'bendahara'])) {
-                    return response()->json(['message' => 'Akses ditolak.'], 403);
-                }
-                return app(\App\Http\Controllers\Api\V1\CashController::class)->importExecute($request);
+            Route::middleware('role:super_admin,bendahara')->group(function () {
+                Route::post('/cash/verify-password', function (\Illuminate\Http\Request $request) {
+                    $request->validate(['password' => 'required|string']);
+                    $correct = \App\Models\Setting::get('cash_password', env('CASH_DEFAULT_PIN', 'kas2026'));
+                    if ($request->password === $correct) {
+                        return response()->json(['valid' => true, 'message' => 'Akses kas berhasil diverifikasi.']);
+                    }
+                    return response()->json(['valid' => false, 'message' => 'Kata sandi salah. Silakan coba lagi.'], 422);
+                });
+                Route::post('/cash/change-password', function (\Illuminate\Http\Request $request) {
+                    $request->validate(['new_password' => 'required|string|min:4']);
+                    \App\Models\Setting::set('cash_password', $request->new_password);
+                    return response()->json(['message' => 'Kata sandi akses kas berhasil diperbarui.']);
+                });
+                Route::get('/cash', [CashController::class, 'index']);
+                Route::post('/cash', [CashController::class, 'store']);
+                Route::put('/cash/{id}', [CashController::class, 'update']);
+                Route::delete('/cash/{id}', [CashController::class, 'destroy']);
+                Route::post('/cash/{id}/void', [CashController::class, 'voidTransaction']);
+                Route::get('/cash/categories', [CashController::class, 'categories']);
+                Route::post('/cash/categories', [CashController::class, 'storeCategory']);
+                Route::get('/cash/transactions', [CashController::class, 'index']);
+                Route::post('/cash/transactions', [CashController::class, 'store']);
+                Route::put('/cash/transactions/{id}', [CashController::class, 'update']);
+                Route::delete('/cash/transactions/{id}', [CashController::class, 'destroy']);
+                Route::get('/cash/summary', [CashController::class, 'summary']);
+                Route::get('/cash/export', [CashController::class, 'export']);
+                Route::get('/cash/template', [CashController::class, 'template']);
+                Route::post('/cash/import/preview', [CashController::class, 'importPreview']);
+                Route::post('/cash/import', [CashController::class, 'importExecute']);
             });
 
             // =========================================================

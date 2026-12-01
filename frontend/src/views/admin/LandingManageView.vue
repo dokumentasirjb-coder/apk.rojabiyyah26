@@ -1889,7 +1889,7 @@ const resetChatbotFaqsDefault = () => {
 const saveChatbotFaqs = async () => {
   savingChatbotFaqs.value = true;
   try {
-    await api.post('/settings', {
+    await api.put('/settings', {
       chatbot_faqs: JSON.stringify(chatbotFaqsList.value),
     });
     alert('Alhamdulillah, seluruh butir FAQ & SOP Chatbot berhasil disimpan!');

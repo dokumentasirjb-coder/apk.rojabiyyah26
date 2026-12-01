@@ -57,6 +57,9 @@ class SettingController extends Controller
         }
 
         $settings = Setting::all()->pluck('value', 'key');
+        if ($user->role !== 'super_admin') {
+            $settings->forget('cash_password');
+        }
         return response()->json($settings);
     }
 
@@ -68,15 +71,23 @@ class SettingController extends Controller
         }
 
         $data = $request->all();
+        if ($user->role !== 'super_admin') {
+            unset($data['cash_password']);
+        }
         foreach ($data as $key => $val) {
             Setting::set($key, is_array($val) ? json_encode($val) : $val);
         }
 
-        AuditLog::log('update_settings', 'Setting', null, null, $data);
+        AuditLog::log('update_settings', 'Setting', null, null, array_keys($data));
+
+        $settings = Setting::all()->pluck('value', 'key');
+        if ($user->role !== 'super_admin') {
+            $settings->forget('cash_password');
+        }
 
         return response()->json([
             'message' => 'Pengaturan sistem berhasil disimpan.',
-            'settings' => Setting::all()->pluck('value', 'key'),
+            'settings' => $settings,
         ]);
     }
 

@@ -96,8 +96,9 @@
               <span>Kolom Kustom Dinamis</span>
             </button>
 
-            <!-- Tab 6: Admins -->
+            <!-- Tab 6: Admins (Super Admin Only) -->
             <button
+              v-if="isSuperAdmin"
               @click="adminTab = 'admins'"
               :class="adminTab === 'admins' ? 'bg-emerald-600 text-white border-emerald-600 shadow' : 'bg-slate-50 text-slate-600 border-slate-200 hover:text-slate-900 hover:bg-slate-100'"
               class="px-3.5 py-2 rounded-xl text-xs font-bold border transition flex items-center space-x-1.5 whitespace-nowrap"
@@ -2241,16 +2242,17 @@ const route = useRoute();
 const authStore = useAuthStore();
 const settingsStore = useSettingsStore();
 
-const isAdminUser = computed(() => ['super_admin', 'admin', 'bendahara'].includes(authStore.user?.role));
+const isSuperAdmin = computed(() => authStore.user?.role === 'super_admin');
+const isAdminUser = computed(() => ['super_admin', 'admin'].includes(authStore.user?.role));
 
 // Mode: Admin ('system'), Member ('profile'), Shared ('drive')
 const currentMode = computed(() => {
   const tab = route.query.tab;
   if (tab === 'drive') return 'drive';
-  if (tab === 'admins') return 'system';
-  if (tab === 'divisions') return 'system';
   if (tab === 'profile') return 'profile';
-  if (tab === 'system') return 'system';
+  if (!isAdminUser.value) return 'profile';
+  if (tab === 'admins' && isSuperAdmin.value) return 'system';
+  if (tab === 'divisions' || tab === 'system') return 'system';
 
   // Default fallback based on role:
   return isAdminUser.value ? 'system' : 'profile';
@@ -3089,7 +3091,7 @@ const saveProfile = async () => {
     if (!payload.email || payload.email.trim() === '') {
       payload.email = null;
     }
-    const res = await api.put(`/members/${authStore.user.id}`, payload);
+    const res = await api.put('/profile', payload);
     if (res.data?.user) {
       authStore.user = res.data.user;
       localStorage.setItem('user', JSON.stringify(res.data.user));
@@ -3121,19 +3123,23 @@ const copyDriveLink = () => {
 onMounted(() => {
   if (route.query.tab) {
     if (route.query.tab === 'divisions') adminTab.value = 'divisions';
-    else if (route.query.tab === 'admins') adminTab.value = 'admins';
-    else if (['branding', 'categories', 'regions', 'partners', 'custom_fields', 'reset'].includes(route.query.tab)) {
+    else if (route.query.tab === 'admins' && isSuperAdmin.value) adminTab.value = 'admins';
+    else if (['branding', 'categories', 'regions', 'partners', 'custom_fields'].includes(route.query.tab)) {
       adminTab.value = route.query.tab;
+    } else if (route.query.tab === 'reset' && isSuperAdmin.value) {
+      adminTab.value = 'reset';
     }
   }
 
   fetchDivisions();
-  fetchSettings();
   loadUserProfile();
   if (isAdminUser.value) {
+    fetchSettings();
     fetchCategories();
     fetchRegions();
     fetchPartners();
+  }
+  if (isSuperAdmin.value) {
     fetchAdmins();
     fetchDangerPreview();
   }

@@ -387,9 +387,12 @@ class LoanController extends Controller
                     $loanItem = $loan->loanItems->where('item_id', $retItem['item_id'])->first();
                     if (!$loanItem) continue;
 
-                    $qtyGood = (int)($retItem['qty_good'] ?? 0);
-                    $qtyDamaged = (int)($retItem['qty_damaged'] ?? 0);
+                    $qtyApproved = $loanItem->qty_approved ?: $loanItem->qty_requested;
+                    $remaining = max(0, $qtyApproved - $loanItem->qty_returned);
+                    $qtyGood = min($remaining, (int)($retItem['qty_good'] ?? 0));
+                    $qtyDamaged = min(max(0, $remaining - $qtyGood), (int)($retItem['qty_damaged'] ?? 0));
                     $totalReturnedNow = $qtyGood + $qtyDamaged;
+                    if ($totalReturnedNow === 0) continue;
 
                     $item = Item::lockForUpdate()->find($loanItem->item_id);
 

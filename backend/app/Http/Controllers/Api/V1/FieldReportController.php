@@ -96,12 +96,16 @@ class FieldReportController extends Controller
 
     public function addFollowup(Request $request, $id)
     {
+        $user = $request->user();
+        if (!in_array($user->role, ['super_admin', 'admin', 'pic_posko', 'ketua_divisi'])) {
+            return response()->json(['message' => 'Akses ditolak. Hanya petugas berwenang yang dapat menindaklanjuti laporan.'], 403);
+        }
+
         $request->validate([
             'status' => 'required|in:open,in_progress,resolved',
             'solution' => 'required|string',
         ]);
 
-        $user = $request->user();
         $report = FieldReport::findOrFail($id);
 
         $followup = ReportFollowup::create([
@@ -123,6 +127,11 @@ class FieldReportController extends Controller
 
     public function updateStatus(Request $request, $id)
     {
+        $user = $request->user();
+        if (!in_array($user->role, ['super_admin', 'admin', 'pic_posko', 'ketua_divisi'])) {
+            return response()->json(['message' => 'Akses ditolak. Hanya petugas berwenang yang dapat mengubah status laporan.'], 403);
+        }
+
         $request->validate([
             'followup_status' => 'required|in:open,in_progress,resolved',
         ]);
