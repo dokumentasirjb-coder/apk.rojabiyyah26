@@ -5,7 +5,7 @@
     <div class="absolute -bottom-40 -right-40 w-[500px] h-[500px] rounded-full bg-indigo-500/15 blur-3xl pointer-events-none"></div>
 
     <!-- Main Vristo Auth Cover Card -->
-    <div class="max-w-[1100px] w-full bg-white rounded-3xl shadow-2xl shadow-slate-900/10 border border-slate-200/80 overflow-hidden flex flex-col lg:flex-row relative z-10 min-h-[640px]">
+    <div v-reveal="'scale'" class="max-w-[1100px] w-full bg-white rounded-3xl shadow-2xl shadow-slate-900/10 border border-slate-200/80 overflow-hidden flex flex-col lg:flex-row relative z-10 min-h-[640px]">
       
       <!-- ===================================================================== -->
       <!-- LEFT SIDE: COVER PANEL (VRISTO SLANTED HIGH-CONTRAST BRANDING)       -->

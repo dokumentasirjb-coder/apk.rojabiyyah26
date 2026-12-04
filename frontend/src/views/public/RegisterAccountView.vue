@@ -1,6 +1,6 @@
 <template>
-  <div class="min-h-screen bg-[#f8fafc] text-slate-800 flex flex-col justify-center py-10 sm:px-6 lg:px-8 font-sans selection:bg-[#059669] selection:text-white">
-    <div class="sm:mx-auto sm:w-full sm:max-w-md px-4">
+  <div class="min-h-screen bg-[#f8fafc] text-slate-800 flex flex-col justify-center py-10 sm:px-6 lg:px-8 font-sans selection:bg-[#059669] selection:text-white overflow-x-hidden">
+    <div v-reveal="'scale'" class="sm:mx-auto sm:w-full sm:max-w-md px-4">
       <div class="bg-white border border-emerald-200 rounded-3xl p-6 sm:p-8 shadow-sm relative">
         <!-- Top Logo RJB Resmi -->
         <div class="text-center mb-5">

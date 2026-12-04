@@ -1,6 +1,6 @@
 <template>
-  <div class="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4 selection:bg-emerald-500 selection:text-white">
-    <div class="max-w-xl w-full bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+  <div class="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4 selection:bg-emerald-500 selection:text-white overflow-x-hidden">
+    <div v-reveal="'scale'" class="max-w-xl w-full bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
       <!-- Header -->
       <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-800 p-6 text-white text-center">
         <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white/15 backdrop-blur border border-white/20 mb-3 shadow-sm">
@@ -42,7 +42,7 @@
         </div>
 
         <!-- Peminjam & Tanggal -->
-        <div class="grid grid-cols-2 gap-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <div>
             <span class="text-slate-500 font-medium">Peminjam / Penanggung Jawab:</span>
             <div class="font-bold text-slate-900 text-sm mt-0.5">{{ loanData.borrower_name }}</div>

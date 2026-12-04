@@ -219,7 +219,7 @@
         </div>
 
         <!-- VIEW MODE 1: GRID KARTU -->
-        <div v-else-if="viewMode === 'grid'" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div v-reveal v-else-if="viewMode === 'grid'" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div
             v-for="item in filteredItems"
             :key="item.id"

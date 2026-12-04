@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-[#f8fafc] text-slate-800 flex flex-col font-sans selection:bg-emerald-500 selection:text-white scroll-smooth">
+  <div class="min-h-screen bg-[#f8fafc] text-slate-800 flex flex-col font-sans selection:bg-emerald-500 selection:text-white scroll-smooth overflow-x-hidden">
     <!-- 1. Top Navbar (Clean White & Emerald Accent Theme) -->
     <header class="w-full bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 transition-all shadow-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
@@ -208,7 +208,7 @@
     <!-- BAGIAN 1: DENAH PROYEKTOR GLOBAL (1 BESAR BISA BERGANTIAN)           -->
     <!-- ===================================================================== -->
     <section id="denah" class="py-12 sm:py-16 bg-white border-t border-slate-200">
-      <div class="max-w-6xl mx-auto px-4">
+      <div v-reveal class="max-w-6xl mx-auto px-4">
         <!-- Section Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-3 sm:gap-4">
           <div>
@@ -347,7 +347,7 @@
     <!-- BAGIAN 2: JADWAL KERJA TIM (FOTOGRAFER, VIDEOGRAFER & SHOOTING)       -->
     <!-- ===================================================================== -->
     <section id="jadwal" class="py-14 bg-[#f8fafc] border-t border-slate-200">
-      <div class="max-w-6xl mx-auto px-4">
+      <div v-reveal class="max-w-6xl mx-auto px-4">
         <!-- Section Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-3.5 sm:gap-4">
           <div>
@@ -538,7 +538,7 @@
     <!-- BAGIAN 3: PEMBAGIAN TEAM PROYEKTOR (PERSIS FORMAT GOOGLE SHEET)      -->
     <!-- ===================================================================== -->
     <section id="proyektor" class="py-14 bg-white border-t border-slate-200">
-      <div class="max-w-6xl mx-auto px-4">
+      <div v-reveal class="max-w-6xl mx-auto px-4">
         <!-- Section Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
@@ -695,7 +695,7 @@
     <!-- BAGIAN 4: KALENDER ACARA & AGENDA KEGIATAN HAUL (VRISTO CALENDAR)     -->
     <!-- ===================================================================== -->
     <section id="kalender" class="py-12 sm:py-16 bg-[#f8fafc] border-t border-slate-200">
-      <div class="max-w-6xl mx-auto px-4">
+      <div v-reveal class="max-w-6xl mx-auto px-4">
         <!-- Section Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-3 sm:gap-4">
           <div>
@@ -732,7 +732,7 @@
     <!-- BAGIAN 5: LAPORAN POSKO & KONDISI LAPANGAN ANGGOTA (READ-ONLY PUBLIK) -->
     <!-- ===================================================================== -->
     <section id="laporan-lapangan" class="py-12 sm:py-16 bg-white border-t border-slate-200">
-      <div class="max-w-6xl mx-auto px-4">
+      <div v-reveal class="max-w-6xl mx-auto px-4">
         <!-- Section Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-3 sm:gap-4">
           <div>

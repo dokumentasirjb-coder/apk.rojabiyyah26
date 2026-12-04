@@ -6,18 +6,69 @@
   --font-fallback: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
 }
 
-body {
+html, body {
   margin: 0;
   font-family: 'Nunito', 'Plus Jakarta Sans', var(--font-fallback);
   background-color: #f8fafc;
   color: #0f172a;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 /* Bright White Card & Panel Component */
 .panel {
-  @apply rounded-2xl bg-white border border-slate-200 p-5 shadow-sm text-slate-800;
+  @apply rounded-2xl bg-white border border-slate-200/80 p-5 shadow-sm text-slate-800;
+}
+
+/* Responsive Table Wrapper */
+.table-wrap {
+  @apply w-full overflow-x-auto -mx-0;
+}
+
+/* Scroll-Reveal Animations (v-reveal) */
+.reveal-init {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-up {
+  transform: translateY(20px);
+}
+.reveal-scale {
+  transform: scale(0.95);
+}
+.reveal-left {
+  transform: translateX(-20px);
+}
+.reveal-right {
+  transform: translateX(20px);
+}
+.reveal-visible {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-init {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Route Page Transition */
+.page-fade-enter-active,
+.page-fade-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.page-fade-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.page-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
 }
 
 /* Crisp button and card transitions */

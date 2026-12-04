@@ -161,7 +161,7 @@
           <p class="text-xs text-slate-500">Coba ubah filter pencarian atau kata kunci.</p>
         </div>
 
-        <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <div v-reveal v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           <div
             v-for="item in items"
             :key="item.id"
@@ -256,7 +256,7 @@
       <div v-else class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs">
-            <thead class="bg-[#0e172a] border-b border-slate-200 text-slate-500 uppercase font-bold text-[10px] tracking-wider">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase font-bold text-[10px] tracking-wider">
               <tr>
                 <th class="py-3.5 px-4">BARANG</th>
                 <th class="py-3.5 px-4">KATEGORI</th>

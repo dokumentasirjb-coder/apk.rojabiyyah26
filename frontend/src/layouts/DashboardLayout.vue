@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen flex bg-[#f8fafc] text-slate-800 font-nunito selection:bg-emerald-500 selection:text-white antialiased">
+  <div class="min-h-screen flex bg-[#f8fafc] text-slate-800 font-nunito selection:bg-emerald-500 selection:text-white antialiased overflow-x-hidden">
     <!-- Mobile Sidebar Backdrop -->
     <div
       v-if="mobileMenuOpen"
@@ -519,7 +519,7 @@
             <!-- Notifications Dropdown Popup -->
             <div
               v-if="showNotifications"
-              class="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 overflow-hidden text-xs flex flex-col"
+              class="fixed sm:absolute right-3 sm:right-0 top-16 sm:top-auto sm:mt-2 w-[calc(100vw-1.5rem)] sm:w-96 bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 overflow-hidden text-xs flex flex-col"
             >
               <!-- Dropdown Header -->
               <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
@@ -667,7 +667,7 @@
       </header>
 
       <!-- Page Content Canvas -->
-      <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-7 bg-[#f8fafc]">
+      <main class="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 lg:p-7 bg-[#f8fafc]">
         <slot />
       </main>
     </div>
@@ -675,14 +675,15 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue';
-import { useRouter } from 'vue-router';
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
+import { useRouter, useRoute } from 'vue-router';
 import { useAuthStore } from '../stores/auth';
 import { useRealtimeStore } from '../stores/realtime';
 import { useSettingsStore } from '../stores/settings';
 import api from '../services/api';
 
 const router = useRouter();
+const route = useRoute();
 const authStore = useAuthStore();
 const realtimeStore = useRealtimeStore();
 const settingsStore = useSettingsStore();
@@ -690,6 +691,11 @@ const settingsStore = useSettingsStore();
 // Sidebar state
 const mobileMenuOpen = ref(false);
 const sidebarCollapsed = ref(localStorage.getItem('vristo_sidebar_collapsed') === 'true');
+
+watch(() => route.fullPath, () => {
+  mobileMenuOpen.value = false;
+  showNotifications.value = false;
+});
 
 const toggleSidebarCollapse = () => {
   sidebarCollapsed.value = !sidebarCollapsed.value;

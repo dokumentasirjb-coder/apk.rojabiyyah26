@@ -165,7 +165,7 @@
       </div>
 
       <!-- Financial Metrics Summary Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div v-reveal class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="bg-white p-5 rounded-3xl border border-slate-200 flex items-center justify-between shadow-sm">
           <div>
             <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Total Debet (Kas Masuk)</span>

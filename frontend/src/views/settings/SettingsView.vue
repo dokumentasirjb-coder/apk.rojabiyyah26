@@ -35,7 +35,7 @@
           </div>
 
           <!-- Top Navigation Tabs (Bright White & Emerald Active) -->
-          <div class="flex items-center space-x-2 overflow-x-auto pt-6 border-t border-slate-100 mt-5 scrollbar-thin">
+          <div class="flex items-center space-x-2 overflow-x-auto pt-6 border-t border-slate-100 mt-5 no-scrollbar">
             <!-- Tab 1 -->
             <button
               @click="adminTab = 'branding'"
@@ -1132,7 +1132,7 @@
           <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
-                <thead class="bg-[#0e172a] border-b border-slate-200 text-slate-500 uppercase font-bold text-[10px] tracking-wider">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase font-bold text-[10px] tracking-wider">
                   <tr>
                     <th class="py-3.5 px-4">PENGELOLA ADMIN</th>
                     <th class="py-3.5 px-4">ROLE / HAK AKSES</th>

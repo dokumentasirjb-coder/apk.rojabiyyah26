@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-[#f8fafc] text-slate-800 flex flex-col font-sans selection:bg-[#059669] selection:text-white">
+  <div class="min-h-screen bg-[#f8fafc] text-slate-800 flex flex-col font-sans selection:bg-[#059669] selection:text-white overflow-x-hidden">
     <!-- Top Navbar -->
     <header class="w-full bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 shadow-sm">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">

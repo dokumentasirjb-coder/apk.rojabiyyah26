@@ -49,7 +49,7 @@
       </div>
 
       <!-- KONTROL & STATISTIK DATA ANGGOTA (Modern Clean Glass Cards) -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+      <div v-reveal class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
         <!-- Card 1: Semua Panitia -->
         <div
           @click="setStatusFilter('')"
