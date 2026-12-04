@@ -71,6 +71,23 @@ html, body {
   transform: translateY(-4px);
 }
 
+/* Mobile Navigation Drawer Transition */
+.mobile-drawer-enter-active,
+.mobile-drawer-leave-active {
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: top center;
+}
+.mobile-drawer-enter-from,
+.mobile-drawer-leave-to {
+  opacity: 0;
+  transform: translateY(-10px) scaleY(0.96);
+}
+.mobile-drawer-enter-to,
+.mobile-drawer-leave-from {
+  opacity: 1;
+  transform: translateY(0) scaleY(1);
+}
+
 /* Crisp button and card transitions */
 button, a, input, select, textarea {
   transition: all 0.15s ease-in-out;

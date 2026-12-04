@@ -87,10 +87,11 @@
       </div>
 
       <!-- Mobile & Tablet Dropdown Navigation Drawer (< lg) -->
-      <div
-        v-if="mobileMenuOpen"
-        class="lg:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-2 shadow-xl animate-in fade-in slide-in-from-top-2"
-      >
+      <Transition name="mobile-drawer">
+        <div
+          v-if="mobileMenuOpen"
+          class="lg:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-2 shadow-xl"
+        >
         <a
           href="#denah"
           @click="mobileMenuOpen = false"
@@ -146,7 +147,8 @@
             <span>Daftar Panitia Rojabiyyah</span>
           </router-link>
         </div>
-      </div>
+        </div>
+      </Transition>
     </header>
 
     <!-- 2. Main Hero Section with Carousel -->
