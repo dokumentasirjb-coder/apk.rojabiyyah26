@@ -85,21 +85,21 @@
       </div>
 
       <!-- Filters (Image 1 Match) -->
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-wrap gap-3 items-center text-xs">
-        <div class="flex-1 min-w-[240px]">
+      <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-2.5 sm:gap-3 lg:items-center text-xs shadow-sm">
+        <div class="sm:col-span-2 lg:flex-1 lg:min-w-[240px]">
           <input
             v-model="filters.search"
             @input="filterDuties"
             type="text"
             placeholder="Cari titik tugas, kategori, PIC anggota, lokasi..."
-            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 placeholder-slate-500 focus:outline-none focus:border-rose-500 transition"
+            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition"
           />
         </div>
 
         <select
           v-model="filters.region_id"
           @change="filterDuties"
-          class="px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-rose-500 transition"
+          class="w-full lg:w-auto px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 transition"
         >
           <option value="">Semua Wilayah</option>
           <option v-for="r in regions" :key="r.id" :value="r.id">{{ r.name }}</option>
@@ -108,7 +108,7 @@
         <select
           v-model="filters.category"
           @change="filterDuties"
-          class="px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-rose-500 transition"
+          class="w-full lg:w-auto px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 transition"
         >
           <option value="">Semua Kategori Pos</option>
           <option value="Proyektor">📹 Proyektor</option>

@@ -8,8 +8,8 @@
       </div>
 
       <!-- Filters -->
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap gap-3 items-center text-xs">
-        <select v-model="filters.action" @change="fetchLogs" class="px-3 py-2 border border-slate-300 rounded-xl">
+      <div class="bg-white p-3.5 sm:p-4 rounded-2xl shadow-sm border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-2.5 sm:gap-3 lg:items-center text-xs">
+        <select v-model="filters.action" @change="fetchLogs" class="w-full lg:w-auto px-3 py-2.5 sm:py-2 border border-slate-300 rounded-xl">
           <option value="">Semua Aksi</option>
           <option value="login">Login</option>
           <option value="logout">Logout</option>

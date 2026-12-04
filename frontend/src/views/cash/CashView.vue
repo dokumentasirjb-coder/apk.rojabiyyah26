@@ -130,23 +130,23 @@
           <p class="text-xs text-slate-500 mt-1">Laporan pertanggungjawaban kas, rincian belanja operasional, debet, kredit, saldo berjalan, dan bukti nota.</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2.5 w-full md:w-auto">
           <!-- Ekspor LPJ Excel -->
           <button
             @click="exportCash"
             :disabled="exporting"
-            class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-semibold transition disabled:opacity-50 shadow-sm"
+            class="inline-flex items-center justify-center space-x-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-semibold transition disabled:opacity-50 shadow-sm"
           >
             <span v-if="exporting" class="inline-block w-3.5 h-3.5 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin"></span>
             <svg v-else class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            <span>{{ exporting ? 'Mengunduh...' : 'Unduh LPJ Excel (.xlsx)' }}</span>
+            <span>{{ exporting ? 'Mengunduh...' : 'Unduh LPJ Excel' }}</span>
           </button>
 
           <!-- Impor Kas -->
           <button
             v-if="['super_admin', 'bendahara'].includes(authStore.user?.role)"
             @click="showImportModal = true"
-            class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold transition"
+            class="inline-flex items-center justify-center space-x-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold transition"
           >
             <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
             <span>Impor Data LPJ</span>
@@ -156,10 +156,10 @@
           <button
             v-if="['super_admin', 'bendahara'].includes(authStore.user?.role)"
             @click="openAddCashModal"
-            class="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#059669] to-[#10b981] hover:from-[#047857] hover:to-[#059669] text-white text-xs font-bold shadow-lg shadow-emerald-950/60 transition"
+            class="col-span-2 sm:col-span-1 inline-flex items-center justify-center space-x-1.5 px-4 py-2.5 sm:py-2 rounded-xl bg-gradient-to-r from-[#059669] to-[#10b981] hover:from-[#047857] hover:to-[#059669] text-white text-xs font-bold shadow-md shadow-emerald-600/20 transition"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            <span>+ Catat Transaksi LPJ</span>
+            <span>Catat Transaksi LPJ</span>
           </button>
         </div>
       </div>
@@ -207,11 +207,11 @@
       </div>
 
       <!-- Filters & Search -->
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-wrap gap-3 items-center text-xs shadow-sm">
+      <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-2.5 sm:gap-3 lg:items-center text-xs shadow-sm">
         <select
           v-model="filters.type"
           @change="fetchTransactions"
-          class="px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500"
+          class="w-full lg:w-auto px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500"
         >
           <option value="">Semua Jenis (Debet &amp; Kredit)</option>
           <option value="in">Debet / Kas Masuk (+)</option>
@@ -221,7 +221,7 @@
         <select
           v-model="filters.category_id"
           @change="fetchTransactions"
-          class="px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500"
+          class="w-full lg:w-auto px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500"
         >
           <option value="">Semua Kategori</option>
           <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option>
@@ -232,7 +232,7 @@
           @input="debounceSearch"
           type="text"
           placeholder="Cari uraian belanja, nama pelaksana, atau keterangan..."
-          class="flex-1 min-w-[220px] px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
+          class="sm:col-span-2 lg:flex-1 lg:min-w-[220px] w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
         />
       </div>
 

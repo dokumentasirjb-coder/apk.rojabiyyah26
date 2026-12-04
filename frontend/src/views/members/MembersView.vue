@@ -13,12 +13,12 @@
           <p class="text-xs text-slate-500 mt-1">Data keanggotaan, penugasan divisi panitia, pendidikan, domisili, seragam, dan penugasan anggota.</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2.5 w-full md:w-auto">
           <!-- Ekspor Excel -->
           <button
             @click="exportExcel"
             :disabled="exporting"
-            class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-emerald-200 text-emerald-700 text-xs font-semibold shadow-sm transition disabled:opacity-50"
+            class="inline-flex items-center justify-center space-x-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 border border-emerald-200 text-emerald-700 text-xs font-semibold shadow-sm transition disabled:opacity-50"
             title="Unduh berkas Excel Data Panitia"
           >
             <span v-if="exporting" class="inline-block w-3.5 h-3.5 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin"></span>
@@ -30,7 +30,7 @@
           <button
             v-if="['super_admin', 'admin'].includes(authStore.user?.role)"
             @click="showImportModal = true"
-            class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-indigo-200 text-indigo-700 text-xs font-semibold shadow-sm transition"
+            class="inline-flex items-center justify-center space-x-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 border border-indigo-200 text-indigo-700 text-xs font-semibold shadow-sm transition"
           >
             <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
             <span>Impor Spreadsheet</span>
@@ -40,10 +40,10 @@
           <button
             v-if="['super_admin', 'admin'].includes(authStore.user?.role)"
             @click="openAddModal"
-            class="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#059669] to-[#10b981] hover:from-[#047857] hover:to-[#059669] text-white text-xs font-bold shadow-md shadow-emerald-500/20 transition active:scale-95"
+            class="col-span-2 sm:col-span-1 inline-flex items-center justify-center space-x-1.5 px-4 py-2.5 sm:py-2 rounded-xl bg-gradient-to-r from-[#059669] to-[#10b981] hover:from-[#047857] hover:to-[#059669] text-white text-xs font-bold shadow-md shadow-emerald-500/20 transition active:scale-95"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            <span>+ Tambah Anggota</span>
+            <span>Tambah Anggota</span>
           </button>
         </div>
       </div>
@@ -176,8 +176,8 @@
       </div>
 
       <!-- Filters & Search Bar (Modern Clean Style) -->
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-wrap gap-3 items-center shadow-sm">
-        <div class="flex-1 min-w-[240px] relative">
+      <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-2.5 sm:gap-3 lg:items-center shadow-sm">
+        <div class="sm:col-span-2 lg:flex-1 lg:min-w-[240px] relative">
           <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           </span>
@@ -201,7 +201,7 @@
         <select
           v-model="filters.division_id"
           @change="fetchMembers(1)"
-          class="px-3.5 py-2.5 text-xs bg-white border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+          class="w-full lg:w-auto px-3.5 py-2.5 text-xs bg-white border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
         >
           <option value="">Semua Divisi Panitia</option>
           <option v-for="div in divisions" :key="div.id" :value="div.id">{{ div.name }}</option>
@@ -210,7 +210,7 @@
         <select
           v-model="filters.domicile"
           @change="fetchMembers(1)"
-          class="px-3.5 py-2.5 text-xs bg-white border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+          class="w-full lg:w-auto px-3.5 py-2.5 text-xs bg-white border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
         >
           <option value="">Semua Domisili</option>
           <option v-for="dom in domicilesList" :key="dom" :value="dom">{{ dom }}</option>
@@ -219,7 +219,7 @@
         <select
           v-model="filters.is_active"
           @change="fetchMembers(1)"
-          class="px-3.5 py-2.5 text-xs bg-white border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+          class="w-full lg:w-auto px-3.5 py-2.5 text-xs bg-white border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
         >
           <option value="">Semua Status</option>
           <option value="1">Aktif</option>
@@ -229,7 +229,7 @@
         <button
           v-if="hasActiveFilters"
           @click="resetFilters"
-          class="px-3.5 py-2.5 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition border border-slate-200 flex items-center space-x-1.5"
+          class="w-full sm:w-auto justify-center px-3.5 py-2.5 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition border border-slate-200 flex items-center space-x-1.5"
           title="Reset semua filter"
         >
           <span>↺</span>

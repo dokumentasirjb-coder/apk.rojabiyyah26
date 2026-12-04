@@ -17,12 +17,12 @@
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2.5 w-full md:w-auto">
           <!-- Buka Sub Peminjaman (for Member) -->
           <router-link
             v-if="isMemberOnly"
             to="/loans"
-            class="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#059669] to-[#10b981] hover:from-[#047857] hover:to-[#059669] text-white text-xs font-bold shadow-lg shadow-emerald-950/60 transition"
+            class="col-span-2 sm:col-span-1 inline-flex items-center justify-center space-x-1.5 px-4 py-2.5 sm:py-2 rounded-xl bg-gradient-to-r from-[#059669] to-[#10b981] hover:from-[#047857] hover:to-[#059669] text-white text-xs font-bold shadow-md shadow-emerald-600/20 transition"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             <span>Peminjaman</span>
@@ -32,7 +32,7 @@
           <template v-else>
             <router-link
               to="/partner-loans"
-              class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 text-cyan-800 text-xs font-bold transition shadow-xs"
+              class="inline-flex items-center justify-center space-x-1.5 px-3 py-2.5 sm:py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 text-cyan-800 text-xs font-bold transition shadow-xs"
             >
               <svg class="w-3.5 h-3.5 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
               <span>Pinjaman Mitra →</span>
@@ -42,7 +42,7 @@
             <button
               @click="exportExcel"
               :disabled="exporting"
-              class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-emerald-200 text-emerald-700 text-xs font-semibold transition disabled:opacity-50"
+              class="inline-flex items-center justify-center space-x-1.5 px-3 py-2.5 sm:py-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-emerald-200 text-emerald-700 text-xs font-semibold transition disabled:opacity-50"
             >
               <span v-if="exporting" class="inline-block w-3.5 h-3.5 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></span>
               <svg v-else class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -52,7 +52,7 @@
             <!-- Impor Excel -->
             <button
               @click="showImportModal = true"
-              class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-indigo-200 text-indigo-700 text-xs font-semibold transition"
+              class="inline-flex items-center justify-center space-x-1.5 px-3 py-2.5 sm:py-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-indigo-200 text-indigo-700 text-xs font-semibold transition"
             >
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
               <span>Impor Excel</span>
@@ -60,7 +60,7 @@
 
             <button
               @click="openAddItemModal"
-              class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#059669] to-[#10b981] hover:from-[#047857] hover:to-[#059669] text-white text-xs font-bold shadow-lg shadow-emerald-950/60 transition"
+              class="inline-flex items-center justify-center space-x-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-gradient-to-r from-[#059669] to-[#10b981] hover:from-[#047857] hover:to-[#059669] text-white text-xs font-bold shadow-md shadow-emerald-600/20 transition"
             >
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
               <span>Tambah Barang</span>
@@ -84,8 +84,8 @@
       </div>
 
       <!-- Filters (Image 1 Match) -->
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-wrap gap-3 items-center text-xs">
-        <div class="flex-1 min-w-[220px]">
+      <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-2.5 sm:gap-3 lg:items-center text-xs shadow-sm">
+        <div class="sm:col-span-2 lg:flex-1 lg:min-w-[220px]">
           <input
             v-model="filters.search"
             @input="debounceSearch"
@@ -98,7 +98,7 @@
         <select
           v-model="filters.category_id"
           @change="fetchItems"
-          class="px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 transition"
+          class="w-full lg:w-auto px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 transition"
         >
           <option value="">Semua Kategori</option>
           <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option>
@@ -107,7 +107,7 @@
         <select
           v-model="filters.condition"
           @change="fetchItems"
-          class="px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 transition"
+          class="w-full lg:w-auto px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 transition"
         >
           <option value="">Semua Kondisi Fisik</option>
           <option value="baik">Kondisi Baik</option>
@@ -115,35 +115,36 @@
           <option value="rusak_berat">Rusak Berat</option>
         </select>
 
-        <select
-          v-if="!isMemberOnly"
-          v-model="filters.sourceSelection"
-          @change="handleSourceFilterChange"
-          class="px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 transition font-medium"
-        >
-          <option value="internal">Aset Milik Sendiri (Internal RJB)</option>
-          <option value="">Semua Sumber Logistik</option>
-          <option value="mitra">Khusus Pinjaman Lembaga Mitra</option>
-        </select>
+        <div v-if="!isMemberOnly" class="sm:col-span-2 lg:col-span-1 flex items-center gap-2 w-full lg:w-auto">
+          <select
+            v-model="filters.sourceSelection"
+            @change="handleSourceFilterChange"
+            class="flex-1 lg:flex-none lg:w-auto px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 transition font-medium"
+          >
+            <option value="internal">Aset Milik Sendiri (Internal RJB)</option>
+            <option value="">Semua Sumber Logistik</option>
+            <option value="mitra">Khusus Pinjaman Lembaga Mitra</option>
+          </select>
 
-        <!-- View Mode Toggle for Admin -->
-        <div v-if="!isMemberOnly" class="flex items-center space-x-1 p-1 bg-white border border-slate-200 rounded-xl">
-          <button
-            @click="viewMode = 'grid'"
-            :class="viewMode === 'grid' ? 'bg-[#059669] text-white' : 'text-slate-500'"
-            class="p-1.5 rounded-lg transition"
-            title="Tampilan Grid Kartu"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-          </button>
-          <button
-            @click="viewMode = 'table'"
-            :class="viewMode === 'table' ? 'bg-[#059669] text-white' : 'text-slate-500'"
-            class="p-1.5 rounded-lg transition"
-            title="Tampilan Tabel"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
-          </button>
+          <!-- View Mode Toggle for Admin -->
+          <div class="flex items-center space-x-1 p-1 bg-slate-100 border border-slate-200 rounded-xl flex-shrink-0">
+            <button
+              @click="viewMode = 'grid'"
+              :class="viewMode === 'grid' ? 'bg-[#059669] text-white' : 'text-slate-500'"
+              class="p-1.5 rounded-lg transition"
+              title="Tampilan Grid Kartu"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            </button>
+            <button
+              @click="viewMode = 'table'"
+              :class="viewMode === 'table' ? 'bg-[#059669] text-white' : 'text-slate-500'"
+              class="p-1.5 rounded-lg transition"
+              title="Tampilan Tabel"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+            </button>
+          </div>
         </div>
       </div>
 

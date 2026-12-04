@@ -24,12 +24,12 @@
         </div>
 
         <!-- Top Action Buttons: Distinct for Admin vs Anggota -->
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2 w-full md:w-auto">
           <!-- Admin Actions (Admin DOES NOT apply, Admin manages inventory & approvals) -->
           <template v-if="isAdmin">
             <router-link
               to="/inventory"
-              class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#059669] to-[#10b981] hover:from-[#047857] hover:to-[#059669] text-white text-xs font-bold shadow-md shadow-emerald-950/60 transition"
+              class="inline-flex items-center justify-center space-x-1.5 px-3 py-2 sm:py-1.5 rounded-xl bg-gradient-to-r from-[#059669] to-[#10b981] hover:from-[#047857] hover:to-[#059669] text-white text-xs font-bold shadow-md shadow-emerald-600/20 transition"
             >
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
               <span>Tambah Barang</span>
@@ -37,7 +37,7 @@
 
             <router-link
               to="/partner-loans"
-              class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 border border-cyan-300 text-cyan-800 text-xs font-bold transition shadow-xs"
+              class="inline-flex items-center justify-center space-x-1.5 px-3 py-2 sm:py-1.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 border border-cyan-300 text-cyan-800 text-xs font-bold transition shadow-xs"
             >
               <svg class="w-3.5 h-3.5 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
               <span>Pinjaman Mitra</span>
@@ -48,7 +48,7 @@
           <template v-else>
             <button
               @click="openApplyModal(null)"
-              class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#059669] to-[#10b981] hover:from-[#047857] hover:to-[#059669] text-white text-xs font-bold shadow-md shadow-emerald-950/60 transition"
+              class="col-span-2 sm:col-span-1 inline-flex items-center justify-center space-x-1.5 px-3 py-2 sm:py-1.5 rounded-xl bg-gradient-to-r from-[#059669] to-[#10b981] hover:from-[#047857] hover:to-[#059669] text-white text-xs font-bold shadow-md shadow-emerald-600/20 transition"
             >
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
               <span>Ajukan Pinjam</span>
@@ -401,8 +401,8 @@
       <!-- ========================================================================= -->
       <div v-else class="space-y-6">
         <!-- Filter Bar -->
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-wrap gap-3 items-center text-xs">
-          <div class="flex-1 min-w-[220px]">
+        <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-2.5 sm:gap-3 lg:items-center text-xs shadow-sm">
+          <div class="sm:col-span-2 lg:flex-1 lg:min-w-[220px]">
             <input
               v-model="filters.search"
               @input="filterCatalog"
@@ -415,7 +415,7 @@
           <select
             v-model="filters.category_id"
             @change="filterCatalog"
-            class="px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 transition"
+            class="w-full lg:w-auto px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 transition"
           >
             <option value="">Semua Kategori</option>
             <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option>
@@ -424,7 +424,7 @@
           <select
             v-model="filters.condition"
             @change="filterCatalog"
-            class="px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 transition"
+            class="w-full lg:w-auto px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 transition"
           >
             <option value="">Semua Kondisi Fisik</option>
             <option value="baik">Kondisi Baik</option>
@@ -434,7 +434,7 @@
           <select
             v-model="filters.source"
             @change="filterCatalog"
-            class="px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 transition"
+            class="sm:col-span-2 lg:col-span-1 w-full lg:w-auto px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-500 transition"
           >
             <option value="">Semua Sumber Kepemilikan</option>
             <option value="internal">Milik Internal</option>
