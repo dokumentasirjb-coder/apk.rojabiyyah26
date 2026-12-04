@@ -5,6 +5,11 @@ import router from './router';
 import './style.css';
 import { useNotificationStore } from './stores/notification';
 
+// Restore saved theme mode (light/dark) before mount to prevent flash
+if (localStorage.getItem('theme_mode') === 'dark') {
+  document.documentElement.classList.add('dark');
+}
+
 const app = createApp(App);
 const pinia = createPinia();
 

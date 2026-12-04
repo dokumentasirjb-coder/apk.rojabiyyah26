@@ -487,7 +487,25 @@
         </div>
 
         <!-- Right Header Items -->
-        <div class="flex items-center space-x-2 sm:space-x-4">
+        <div class="flex items-center space-x-2 sm:space-x-3">
+          <!-- Mode Malam / Terang Toggle (Untuk Admin & Anggota) -->
+          <button
+            type="button"
+            @click="toggleDarkMode"
+            class="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-amber-300 transition active:scale-95"
+            :title="isDarkMode ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Malam'"
+            aria-label="Toggle Mode Malam"
+          >
+            <!-- Sun Icon (shown in Dark Mode) -->
+            <svg v-if="isDarkMode" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            <!-- Moon Icon (shown in Light Mode) -->
+            <svg v-else class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+
           <!-- Quick Link: Halaman Depan Publik -->
           <router-link
             to="/"
@@ -688,9 +706,16 @@ const authStore = useAuthStore();
 const realtimeStore = useRealtimeStore();
 const settingsStore = useSettingsStore();
 
-// Sidebar state
+// Sidebar & Theme state
 const mobileMenuOpen = ref(false);
 const sidebarCollapsed = ref(localStorage.getItem('vristo_sidebar_collapsed') === 'true');
+const isDarkMode = ref(localStorage.getItem('theme_mode') === 'dark');
+
+const toggleDarkMode = () => {
+  isDarkMode.value = !isDarkMode.value;
+  document.documentElement.classList.toggle('dark', isDarkMode.value);
+  localStorage.setItem('theme_mode', isDarkMode.value ? 'dark' : 'light');
+};
 
 watch(() => route.fullPath, () => {
   mobileMenuOpen.value = false;

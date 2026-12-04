@@ -88,6 +88,192 @@ html, body {
   transform: translateY(0) scaleY(1);
 }
 
+/* =========================================================
+   MODE MALAM (GLOBAL DARK THEME FOR ADMIN & ANGGOTA PORTAL)
+   ========================================================= */
+html.dark body {
+  background-color: #0b1120;
+  color: #f1f5f9;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+/* App Canvas & Subtle Surfaces */
+html.dark .bg-\[\#f8fafc\],
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/50,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-50\/80 {
+  background-color: #0f172a !important;
+}
+
+html.dark .bg-slate-100 {
+  background-color: #1e293b !important;
+}
+
+/* Cards, Sidebar, Header, Modals, Panels */
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .panel {
+  background-color: #131c2e !important;
+  color: #f1f5f9;
+}
+
+/* Borders */
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-300 {
+  border-color: #263349 !important;
+}
+
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #263349 !important;
+}
+
+/* Typography */
+html.dark .text-slate-900 {
+  color: #f8fafc !important;
+}
+html.dark .text-slate-800 {
+  color: #f1f5f9 !important;
+}
+html.dark .text-slate-700 {
+  color: #e2e8f0 !important;
+}
+html.dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+html.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+html.dark .text-slate-400 {
+  color: #64748b !important;
+}
+
+/* Table Headers & Row Hovers */
+html.dark thead.bg-slate-50,
+html.dark thead {
+  background-color: #1a253a !important;
+  color: #cbd5e1 !important;
+}
+html.dark tbody tr:hover {
+  background-color: rgba(30, 41, 59, 0.75) !important;
+}
+
+/* Form Inputs, Selects & Textareas */
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html.dark select,
+html.dark textarea {
+  background-color: #0b1120 !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Tinted Status Cards & Badges */
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/50,
+html.dark .bg-emerald-50\/60,
+html.dark .bg-emerald-50\/70 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+html.dark .bg-rose-50,
+html.dark .bg-rose-50\/60 {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+}
+html.dark .bg-indigo-50,
+html.dark .bg-indigo-50\/70 {
+  background-color: rgba(99, 102, 241, 0.15) !important;
+}
+html.dark .bg-sky-50,
+html.dark .bg-cyan-50 {
+  background-color: rgba(14, 165, 233, 0.15) !important;
+}
+html.dark .bg-amber-50,
+html.dark .bg-orange-50 {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+}
+html.dark .bg-teal-50 {
+  background-color: rgba(20, 184, 166, 0.15) !important;
+}
+
+html.dark .border-emerald-200,
+html.dark .border-emerald-300 {
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+html.dark .border-rose-200,
+html.dark .border-rose-300 {
+  border-color: rgba(244, 63, 94, 0.35) !important;
+}
+html.dark .border-indigo-200,
+html.dark .border-indigo-300 {
+  border-color: rgba(99, 102, 241, 0.35) !important;
+}
+html.dark .border-sky-200,
+html.dark .border-cyan-200,
+html.dark .border-cyan-300 {
+  border-color: rgba(14, 165, 233, 0.35) !important;
+}
+html.dark .border-amber-200,
+html.dark .border-orange-200 {
+  border-color: rgba(245, 158, 11, 0.35) !important;
+}
+
+html.dark .text-emerald-800,
+html.dark .text-emerald-700 {
+  color: #34d399 !important;
+}
+html.dark .text-indigo-800,
+html.dark .text-indigo-700 {
+  color: #a5b4fc !important;
+}
+html.dark .text-sky-900,
+html.dark .text-sky-700,
+html.dark .text-cyan-800 {
+  color: #7dd3fc !important;
+}
+html.dark .text-rose-700,
+html.dark .text-rose-600 {
+  color: #fda4af !important;
+}
+html.dark .text-amber-700,
+html.dark .text-amber-600 {
+  color: #fcd34d !important;
+}
+
+/* Hover States */
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-50\/80:hover,
+html.dark .hover\:bg-slate-100:hover {
+  background-color: #1e293b !important;
+}
+html.dark .hover\:bg-emerald-50:hover {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+/* Keep printable documents/stickers clean white */
+@media print {
+  html.dark body,
+  html.dark .bg-white {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
+
 /* Crisp button and card transitions */
 button, a, input, select, textarea {
   transition: all 0.15s ease-in-out;
