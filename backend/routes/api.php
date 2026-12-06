@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('v1')->group(function () {
     Route::get('/health', fn () => response()->json(['status' => 'ok', 'app' => 'Administrasi Rojabiyyah 2026']));
     // Public routes (Read-only for guests with rate limiting)
-    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
     Route::get('/public/overview', [PublicEventController::class, 'overview'])->middleware('throttle:60,1');
     Route::get('/public/landing', [PublicEventController::class, 'overview'])->middleware('throttle:60,1');
     Route::get('/public/sliders', [SliderController::class, 'publicSliders'])->middleware('throttle:60,1');
@@ -36,11 +36,26 @@ Route::prefix('v1')->group(function () {
 
     // Protected routes
     Route::middleware('auth:sanctum')->group(function () {
+        // Profile & Logout (unthrottled so session/profile checks never hit 429)
+        Route::post('/logout', [AuthController::class, 'logout']);
+        Route::get('/me', [AuthController::class, 'me']);
+
+        // Static Export/Template/Import routes MUST come BEFORE dynamic /{id} routes
+        Route::middleware('role:super_admin,admin')->group(function () {
+            Route::get('/members/export', [MemberController::class, 'export']);
+            Route::get('/members/template', [MemberController::class, 'template']);
+            Route::post('/members/import/preview', [MemberController::class, 'importPreview']);
+            Route::post('/members/import', [MemberController::class, 'importExecute']);
+
+            Route::get('/items/export', [InventoryController::class, 'export']);
+            Route::get('/items/template', [InventoryController::class, 'template']);
+            Route::post('/items/import/preview', [InventoryController::class, 'importPreview']);
+            Route::post('/items/import', [InventoryController::class, 'importExecute']);
+        });
+
         // Global Rate Limiting for Authenticated Endpoints (60 req/min)
         Route::middleware('throttle:60,1')->group(function () {
-            // Auth & Profile (All authenticated users)
-            Route::post('/logout', [AuthController::class, 'logout']);
-            Route::get('/me', [AuthController::class, 'me']);
+            // Profile & Password
             Route::put('/profile', [MemberController::class, 'updateProfile']);
             Route::post('/password/change', [AuthController::class, 'changePassword']);
 
@@ -49,11 +64,11 @@ Route::prefix('v1')->group(function () {
 
             // Read-only Shared Catalogues for Authenticated Users
             Route::get('/members', [MemberController::class, 'index']);
-            Route::get('/members/{id}', [MemberController::class, 'show']);
+            Route::get('/members/{id}', [MemberController::class, 'show'])->whereNumber('id');
             Route::get('/divisions', [DivisionController::class, 'index']);
-            Route::get('/divisions/{id}', [DivisionController::class, 'show']);
+            Route::get('/divisions/{id}', [DivisionController::class, 'show'])->whereNumber('id');
             Route::get('/items', [InventoryController::class, 'index']);
-            Route::get('/items/{id}', [InventoryController::class, 'show']);
+            Route::get('/items/{id}', [InventoryController::class, 'show'])->whereNumber('id');
             Route::get('/inventory-categories', [InventoryController::class, 'categories']);
             Route::get('/categories', [InventoryController::class, 'categories']);
             Route::get('/partners', [InventoryController::class, 'partners']);

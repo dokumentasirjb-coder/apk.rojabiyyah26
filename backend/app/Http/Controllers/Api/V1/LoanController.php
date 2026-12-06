@@ -423,14 +423,17 @@ class LoanController extends Controller
                 foreach ($loan->loanItems as $loanItem) {
                     $item = Item::lockForUpdate()->find($loanItem->item_id);
                     $qty = $loanItem->qty_approved ?: $loanItem->qty_requested;
+                    $remaining = max(0, $qty - $loanItem->qty_returned);
 
-                    if ($loan->status === 'disetujui') {
-                        $item->qty_reserved = max(0, $item->qty_reserved - $qty);
-                        $item->qty_available += $qty;
-                    } else {
-                        $item->qty_available += $qty;
+                    if ($item && $remaining > 0) {
+                        if ($loan->status === 'disetujui') {
+                            $item->qty_reserved = max(0, $item->qty_reserved - $remaining);
+                            $item->qty_available += $remaining;
+                        } else {
+                            $item->qty_available += $remaining;
+                        }
+                        $item->save();
                     }
-                    $item->save();
 
                     $loanItem->update([
                         'qty_returned' => $qty,
@@ -505,37 +508,94 @@ class LoanController extends Controller
 
     public function verifyPublic($code)
     {
+        // 1. Cek apakah kode merujuk ke transaksi Peminjaman (verification_code / loan_no)
         $loan = Loan::with(['borrower.member.division', 'approver', 'loanItems.item.partner'])
             ->where('verification_code', $code)
             ->orWhere('loan_no', $code)
+            ->first();
+
+        if ($loan) {
+            return response()->json([
+                'valid' => true,
+                'type' => 'loan',
+                'loan_no' => $loan->loan_no,
+                'status' => strtoupper($loan->status),
+                'borrower_name' => $loan->borrower->name ?? 'Anggota',
+                'member_no' => $loan->borrower->member_no ?? '-',
+                'division' => $loan->borrower->member->division->name ?? 'Panitia Lapangan',
+                'purpose' => $loan->purpose,
+                'requested_at' => $loan->requested_at ? $loan->requested_at->format('d M Y H:i') : '-',
+                'due_at' => $loan->due_at ? $loan->due_at->format('d M Y H:i') : '-',
+                'items' => $loan->loanItems->map(function ($li) {
+                    $item = $li->item;
+                    $isMitra = $item && $item->source === 'mitra';
+                    $ownerName = $isMitra ? ($item->partner->name ?? 'Lembaga Mitra') : 'Panitia Haul & Rojabiyyah (Milik Internal)';
+                    return [
+                        'item_code' => $item->code ?? '-',
+                        'item_name' => $item->name ?? 'Barang Logistik',
+                        'source' => $item->source ?? 'internal',
+                        'source_label' => $isMitra ? 'Barang Pinjaman Mitra' : 'Aset Internal Panitia',
+                        'owner_name' => $ownerName,
+                        'condition' => $item->condition ?? 'baik',
+                        'location' => $item->storage_location ?? '-',
+                        'qty_approved' => $li->qty_approved,
+                        'qty_returned' => $li->qty_returned,
+                    ];
+                }),
+            ]);
+        }
+
+        // 2. Jika bukan surat peminjaman, cek apakah kode merujuk ke Barang Inventaris (code / id)
+        $item = Item::with(['category', 'partner'])
+            ->where('code', $code)
+            ->when(is_numeric($code), fn ($q) => $q->orWhere('id', (int) $code))
             ->firstOrFail();
+
+        $isMitra = $item->source === 'mitra';
+        $ownerName = $isMitra ? ($item->partner->name ?? 'Lembaga Mitra') : 'Panitia Haul & Rojabiyyah (Milik Internal)';
+
+        // Cek status realtime peminjaman barang ini (disetujui / diserahkan / terlambat)
+        $activeLoans = Loan::with(['borrower.member.division', 'loanItems' => fn ($q) => $q->where('item_id', $item->id)])
+            ->whereIn('status', ['disetujui', 'diserahkan', 'terlambat', 'dikembalikan_sebagian'])
+            ->whereHas('loanItems', fn ($q) => $q->where('item_id', $item->id))
+            ->orderBy('requested_at', 'desc')
+            ->get()
+            ->map(function ($activeLoan) {
+                $li = $activeLoan->loanItems->first();
+                return [
+                    'loan_no' => $activeLoan->loan_no,
+                    'status' => strtoupper($activeLoan->status),
+                    'borrower_name' => $activeLoan->borrower->name ?? 'Anggota',
+                    'member_no' => $activeLoan->borrower->member_no ?? '-',
+                    'division' => $activeLoan->borrower->member->division->name ?? 'Panitia Lapangan',
+                    'purpose' => $activeLoan->purpose,
+                    'qty' => $li ? ($li->qty_approved ?: $li->qty_requested) : 1,
+                    'requested_at' => $activeLoan->requested_at ? $activeLoan->requested_at->format('d M Y H:i') : '-',
+                    'due_at' => $activeLoan->due_at ? $activeLoan->due_at->format('d M Y H:i') : '-',
+                ];
+            });
 
         return response()->json([
             'valid' => true,
-            'loan_no' => $loan->loan_no,
-            'status' => strtoupper($loan->status),
-            'borrower_name' => $loan->borrower->name ?? 'Anggota',
-            'member_no' => $loan->borrower->member_no ?? '-',
-            'division' => $loan->borrower->member->division->name ?? 'Panitia Lapangan',
-            'purpose' => $loan->purpose,
-            'requested_at' => $loan->requested_at ? $loan->requested_at->format('d M Y H:i') : '-',
-            'due_at' => $loan->due_at ? $loan->due_at->format('d M Y H:i') : '-',
-            'items' => $loan->loanItems->map(function ($li) {
-                $item = $li->item;
-                $isMitra = $item && $item->source === 'mitra';
-                $ownerName = $isMitra ? ($item->partner->name ?? 'Lembaga Mitra') : 'Panitia Haul & Rojabiyyah (Milik Internal)';
-                return [
-                    'item_code' => $item->code ?? '-',
-                    'item_name' => $item->name ?? 'Barang Logistik',
-                    'source' => $item->source ?? 'internal',
-                    'source_label' => $isMitra ? 'Barang Pinjaman Mitra' : 'Aset Internal Panitia',
-                    'owner_name' => $ownerName,
-                    'condition' => $item->condition ?? 'baik',
-                    'location' => $item->storage_location ?? '-',
-                    'qty_approved' => $li->qty_approved,
-                    'qty_returned' => $li->qty_returned,
-                ];
-            }),
+            'type' => 'item',
+            'item' => [
+                'id' => $item->id,
+                'code' => $item->code,
+                'name' => $item->name,
+                'category' => $item->category->name ?? 'Umum',
+                'source' => $item->source ?? 'internal',
+                'source_label' => $isMitra ? 'Barang Pinjaman Mitra' : 'Aset Internal Panitia',
+                'owner_name' => $ownerName,
+                'condition' => $item->condition ?? 'baik',
+                'location' => $item->storage_location ?? 'Gudang Utama',
+                'kelengkapan' => $item->kelengkapan,
+                'qty_total' => $item->qty_total,
+                'qty_available' => $item->qty_available,
+                'qty_reserved' => $item->qty_reserved,
+            ],
+            'is_borrowed' => $activeLoans->isNotEmpty(),
+            'status_label' => $activeLoans->isNotEmpty() ? 'Sedang Dipinjam' : 'Tersedia / Aman di Gudang',
+            'active_loans' => $activeLoans,
         ]);
     }
 }

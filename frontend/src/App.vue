@@ -21,8 +21,8 @@ const settingsStore = useSettingsStore();
 const authStore = useAuthStore();
 
 const checkAuthOnBrowserNavigation = () => {
-  const token = localStorage.getItem('token');
-  const user = localStorage.getItem('user');
+  const token = sessionStorage.getItem('token');
+  const user = sessionStorage.getItem('user');
   const currentPath = window.location.pathname;
 
   const publicRoutes = ['/', '/login', '/register-member', '/register', '/register-account', '/jadwal-kerja', '/pembagian-proyektor'];
@@ -31,8 +31,8 @@ const checkAuthOnBrowserNavigation = () => {
   if (!isPublic && (!token || !user)) {
     authStore.token = null;
     authStore.user = null;
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
+    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('user');
     window.location.replace('/login');
   }
 };

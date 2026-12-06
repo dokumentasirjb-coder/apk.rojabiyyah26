@@ -289,12 +289,21 @@
                     </button>
                   </template>
 
-                  <!-- Case 3: Status diserahkan -> Waiting for member return -->
+                  <!-- Case 3: Status diserahkan -> Waiting for member return or Admin can record return -->
                   <template v-else-if="loan.status === 'diserahkan'">
-                    <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-indigo-950/70 border border-indigo-800 text-indigo-300 text-xs font-semibold">
-                      <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
-                      <span>Sedang dibawa peminjam (Menunggu pengembalian anggota)</span>
-                    </span>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+                        <span>Sedang dibawa peminjam</span>
+                      </span>
+                      <button
+                        @click="openReturnModal(loan)"
+                        class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm transition"
+                      >
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        <span>Catat Pengembalian</span>
+                      </button>
+                    </div>
                   </template>
 
                   <!-- Case 4: Status dikembalikan -> Admin can view photo proof -->

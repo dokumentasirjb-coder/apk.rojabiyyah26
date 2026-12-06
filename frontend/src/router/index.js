@@ -163,15 +163,15 @@ const router = createRouter({
 
 router.beforeEach((to, from, next) => {
   const authStore = useAuthStore();
-  const token = localStorage.getItem('token');
-  const user = localStorage.getItem('user');
+  const token = sessionStorage.getItem('token');
+  const user = sessionStorage.getItem('user');
   const hasValidAuth = Boolean(authStore.isAuthenticated && token && user);
 
   if (to.meta.requiresAuth && !hasValidAuth) {
     authStore.token = null;
     authStore.user = null;
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
+    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('user');
     return next({ name: 'Login', query: { redirect: to.fullPath }, replace: true });
   }
 

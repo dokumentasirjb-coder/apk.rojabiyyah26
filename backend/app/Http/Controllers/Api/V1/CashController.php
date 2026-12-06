@@ -10,9 +10,48 @@ use App\Models\Setting;
 use App\Services\ExcelExportService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class CashController extends Controller
 {
+    private function processReceiptUpload(Request $request, ?string $existingPath = null): ?string
+    {
+        // 1. Jika ada file multipart/form-data ('receipt' atau 'receipt_file')
+        $uploadedFile = $request->file('receipt') ?? $request->file('receipt_file');
+        if ($uploadedFile) {
+            $path = $uploadedFile->store('receipts', 'public');
+            return '/storage/' . $path;
+        }
+
+        $raw = $request->input('receipt_path');
+        if (!$raw) {
+            return $existingPath;
+        }
+
+        // 2. Pengaman: jika masih mengirim string Base64, simpan sebagai file ke storage/app/public/receipts
+        if (is_string($raw) && str_starts_with($raw, 'data:')) {
+            $commaPos = strpos($raw, ',');
+            if ($commaPos !== false) {
+                $header = substr($raw, 0, $commaPos);
+                $base64Data = substr($raw, $commaPos + 1);
+                $decoded = base64_decode($base64Data);
+                if ($decoded !== false && strlen($decoded) > 0) {
+                    $ext = 'jpg';
+                    if (str_contains($header, 'pdf')) $ext = 'pdf';
+                    elseif (str_contains($header, 'png')) $ext = 'png';
+                    elseif (str_contains($header, 'webp')) $ext = 'webp';
+
+                    $filename = 'receipts/nota_' . date('Ymd_His') . '_' . Str::random(8) . '.' . $ext;
+                    Storage::disk('public')->put($filename, $decoded);
+                    return '/storage/' . $filename;
+                }
+            }
+            return $existingPath;
+        }
+
+        return Str::limit((string) $raw, 250, '');
+    }
     public function index(Request $request)
     {
         $query = CashTransaction::with(['category', 'creator']);
@@ -89,8 +128,11 @@ class CashController extends Controller
             'description' => 'required|string',
             'pelaksana' => 'nullable|string|max:255',
             'notes' => 'nullable|string',
+            'receipt' => 'nullable|file|mimes:jpeg,jpg,png,webp,pdf|max:5120',
             'receipt_path' => 'nullable|string',
         ]);
+
+        $receiptPath = $this->processReceiptUpload($request);
 
         $trx = CashTransaction::create([
             'type' => $request->type,
@@ -103,7 +145,7 @@ class CashController extends Controller
             'description' => $request->description,
             'pelaksana' => $request->pelaksana ?: $user->name,
             'notes' => $request->notes,
-            'receipt_path' => $request->receipt_path,
+            'receipt_path' => $receiptPath,
             'created_by' => $user->id,
             'locked' => false,
         ]);
@@ -140,8 +182,11 @@ class CashController extends Controller
             'description' => 'required|string',
             'pelaksana' => 'nullable|string|max:255',
             'notes' => 'nullable|string',
+            'receipt' => 'nullable|file|mimes:jpeg,jpg,png,webp,pdf|max:5120',
             'receipt_path' => 'nullable|string',
         ]);
+
+        $receiptPath = $this->processReceiptUpload($request, $trx->receipt_path);
 
         $old = $trx->toArray();
         $trx->update([
@@ -155,7 +200,7 @@ class CashController extends Controller
             'description' => $request->description,
             'pelaksana' => $request->pelaksana ?: $trx->pelaksana,
             'notes' => $request->notes,
-            'receipt_path' => $request->receipt_path,
+            'receipt_path' => $receiptPath,
         ]);
 
         AuditLog::log('update', 'CashTransaction', $trx->id, $old, $trx->toArray());

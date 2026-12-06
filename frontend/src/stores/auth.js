@@ -3,8 +3,8 @@ import api from '../services/api';
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
-    user: JSON.parse(localStorage.getItem('user') || 'null'),
-    token: localStorage.getItem('token') || null,
+    user: JSON.parse(sessionStorage.getItem('user') || 'null'),
+    token: sessionStorage.getItem('token') || null,
     loading: false,
     error: null,
   }),
@@ -39,8 +39,8 @@ export const useAuthStore = defineStore('auth', {
         this.token = response.data.token;
         this.user = response.data.user;
 
-        localStorage.setItem('token', this.token);
-        localStorage.setItem('user', JSON.stringify(this.user));
+        sessionStorage.setItem('token', this.token);
+        sessionStorage.setItem('user', JSON.stringify(this.user));
 
         return response.data;
       } catch (err) {
@@ -56,7 +56,7 @@ export const useAuthStore = defineStore('auth', {
       try {
         const response = await api.get('/me');
         this.user = response.data.user;
-        localStorage.setItem('user', JSON.stringify(this.user));
+        sessionStorage.setItem('user', JSON.stringify(this.user));
         return this.user;
       } catch (err) {
         this.logout();
@@ -74,14 +74,14 @@ export const useAuthStore = defineStore('auth', {
       } finally {
         this.user = null;
         this.token = null;
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
+        sessionStorage.removeItem('token');
+        sessionStorage.removeItem('user');
       }
     },
 
     setUser(user) {
       this.user = user;
-      localStorage.setItem('user', JSON.stringify(user));
+      sessionStorage.setItem('user', JSON.stringify(user));
     }
   },
 });

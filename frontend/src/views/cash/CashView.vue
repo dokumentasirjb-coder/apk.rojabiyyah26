@@ -605,7 +605,7 @@
               <input
                 type="file"
                 ref="receiptFileRef"
-                accept="image/*"
+                accept="image/*,application/pdf"
                 @change="handleReceiptUpload"
                 class="hidden"
               />
@@ -786,6 +786,7 @@ const importing = ref(false);
 const receiptFileRef = ref(null);
 const importFileRef = ref(null);
 const receiptFileName = ref('');
+const receiptFile = ref(null);
 
 const cashForm = ref({
   type: 'out',
@@ -869,16 +870,13 @@ const fetchCategories = async () => {
 const handleReceiptUpload = (e) => {
   const file = e.target.files[0];
   if (!file) return;
+  receiptFile.value = file;
   receiptFileName.value = file.name;
-  const reader = new FileReader();
-  reader.onload = (event) => {
-    cashForm.value.receipt_path = event.target.result;
-  };
-  reader.readAsDataURL(file);
 };
 
 const clearReceipt = () => {
   cashForm.value.receipt_path = '';
+  receiptFile.value = null;
   receiptFileName.value = '';
   if (receiptFileRef.value) receiptFileRef.value.value = '';
 };
@@ -934,13 +932,37 @@ const openEditCashModal = (trx) => {
 const submitCash = async () => {
   submitting.value = true;
   try {
+    let payload = cashForm.value;
+    let config = {};
+
+    if (receiptFile.value) {
+      const formData = new FormData();
+      Object.entries(cashForm.value).forEach(([key, val]) => {
+        if (key === 'receipt_path') return;
+        if (val !== null && val !== undefined && val !== '') {
+          formData.append(key, val);
+        }
+      });
+      formData.append('receipt', receiptFile.value);
+      if (editingTrxId.value) {
+        formData.append('_method', 'PUT');
+      }
+      payload = formData;
+      config = { headers: { 'Content-Type': 'multipart/form-data' } };
+    }
+
     if (editingTrxId.value) {
-      await api.put(`/cash/${editingTrxId.value}`, cashForm.value);
+      if (receiptFile.value) {
+        await api.post(`/cash/${editingTrxId.value}`, payload, config);
+      } else {
+        await api.put(`/cash/${editingTrxId.value}`, payload);
+      }
       alert('Transaksi kas LPJ berhasil diperbarui!');
     } else {
-      await api.post('/cash', cashForm.value);
+      await api.post('/cash', payload, config);
       alert('Transaksi kas LPJ berhasil dicatat!');
     }
+    clearReceipt();
     showAddModal.value = false;
     fetchTransactions();
     fetchSummary();

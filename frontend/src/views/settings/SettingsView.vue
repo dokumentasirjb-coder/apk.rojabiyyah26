@@ -1913,7 +1913,7 @@
               </div>
 
               <h3 class="text-base font-extrabold text-slate-900 tracking-wide">
-                {{ profileForm.name || authStore.user?.name || 'M. Fahri Tamamul Qomar' }}
+                {{ profileForm.name || authStore.user?.name || 'Anggota Panitia' }}
               </h3>
               <p class="text-xs text-amber-300 font-medium mt-0.5">
                 {{ selectedDivisionName }}
@@ -1929,7 +1929,15 @@
               <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between text-left text-xs">
                 <div>
                   <span class="text-[10px] text-slate-500 uppercase tracking-wider block">Username Akun</span>
-                  <span class="text-white font-mono font-bold text-xs">@{{ authStore.user?.username || 'Fahri' }}</span>
+                  <span class="text-white font-mono font-bold text-xs">
+                    {{
+                      authStore.user?.username
+                        ? '@' + authStore.user.username
+                        : authStore.user?.email
+                          ? '@' + authStore.user.email.split('@')[0]
+                          : '@' + (authStore.user?.member_no || 'anggota').toLowerCase()
+                    }}
+                  </span>
                 </div>
                 <div class="w-7 h-7 text-slate-500 flex items-center justify-center">
                   <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm13-2h3v2h-3v-2zm-5 0h2v3h-2v-3zm2 3h3v2h-3v-2zm3 2h3v3h-3v-3zm-5 1h2v2h-2v-2zm2 2h3v2h-3v-2z"/></svg>
@@ -3094,7 +3102,7 @@ const saveProfile = async () => {
     const res = await api.put('/profile', payload);
     if (res.data?.user) {
       authStore.user = res.data.user;
-      localStorage.setItem('user', JSON.stringify(res.data.user));
+      sessionStorage.setItem('user', JSON.stringify(res.data.user));
     }
     alert('Profil dan foto anggota berhasil disimpan!');
   } catch (err) {
