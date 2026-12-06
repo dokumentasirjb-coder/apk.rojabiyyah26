@@ -422,8 +422,8 @@
     </div>
 
     <!-- MODAL: Catat / Edit Transaksi Kas LPJ -->
-    <div v-if="showAddModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
-      <div class="relative w-full max-w-lg bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-sm text-slate-700 my-8">
+    <div v-if="showAddModal" class="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
+      <div class="relative w-full max-w-lg bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-sm text-slate-700 max-h-[90dvh] overflow-y-auto my-auto">
         <!-- Header -->
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-5">
           <div class="flex items-center space-x-2">
